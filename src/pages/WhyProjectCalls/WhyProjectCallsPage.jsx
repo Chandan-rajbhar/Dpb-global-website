@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BellRing,
@@ -9,7 +10,14 @@ import {
   SearchCheck,
 } from 'lucide-react';
 import whyHeroBgImg from '../../assets/why-hero-bg.jpg';
-import { FadeInUp, StaggerContainer, StaggerItem } from '../../components/animations/MotionPrimitives';
+import {
+  AnimatedWords,
+  FadeInUp,
+  MotionCard,
+  StaggerContainer,
+  StaggerItem,
+  easeEditorial,
+} from '../../components/animations/MotionPrimitives';
 import NewsletterSection from '../../components/forms/NewsletterSection';
 
 const BENEFITS = [
@@ -56,58 +64,93 @@ export default function WhyProjectCallsPage() {
     <div className="space-y-16 pb-12">
       {/* Hero Section */}
       <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex items-center justify-center overflow-hidden">
-        <img
+        <motion.img
           src={whyHeroBgImg}
           alt="Modern Caribbean glass-and-timber office pavilion at golden hour"
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.2, ease: easeEditorial }}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
           className="absolute inset-0 bg-gradient-to-b from-[#292526]/65 via-[#292526]/55 to-[#292526]/75"
           aria-hidden="true"
         />
-        <FadeInUp className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white space-y-4">
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white space-y-4">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
-            Why Project Calls?
+            <AnimatedWords words={['Why', 'Project', 'Calls?']} />
           </h1>
-          <p className="text-lg sm:text-xl font-semibold text-white/95">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: easeEditorial }}
+            className="text-lg sm:text-xl font-semibold text-white/95"
+          >
             The Project Calls Advantage.
-          </p>
-          <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl mx-auto">
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.3, ease: easeEditorial }}
+            className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl mx-auto"
+          >
             Why 1,500+ Caribbean professionals rely on Project Calls—designed as a growth engine
             for independent consultants, service providers, and contracting firms across the
             region.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
-            <Link
-              to="/projects"
-              className="btn-rose-gradient inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold shadow-lg"
-            >
-              Explore Projects
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/pricing"
-              className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-            >
-              View Membership Plans
-            </Link>
-          </div>
-        </FadeInUp>
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.4, ease: easeEditorial }}
+            className="flex flex-wrap items-center justify-center gap-4 pt-3"
+          >
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                to="/projects"
+                className="btn-rose-gradient inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold shadow-lg"
+              >
+                Explore Projects
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                to="/pricing"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                View Membership Plans
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+        <FadeInUp className="text-center max-w-2xl mx-auto space-y-3 mb-10">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B64F76]">
+            Core Benefits
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#292526]">
+            Built to Help You Win More Regional Contracts
+          </h2>
+        </FadeInUp>
+
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {BENEFITS.map((item) => {
             const Icon = item.icon;
             return (
               <StaggerItem key={item.title}>
-                <div className="editorial-card p-8 space-y-4 h-full hover:border-[#B64F76]/40 transition-colors">
-                  <div className="w-12 h-12 rounded-2xl bg-[#F8E9E9] text-[#B64F76] flex items-center justify-center">
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.3, ease: easeEditorial }}
+                  className="group editorial-card p-8 space-y-4 h-full hover:border-[#B64F76]/45 transition-colors"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-[#F8E9E9] text-[#B64F76] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h2 className="font-serif text-2xl font-semibold text-[#292526]">{item.title}</h2>
                   <p className="text-sm text-[#292526]/75 leading-relaxed">{item.description}</p>
-                </div>
+                </motion.div>
               </StaggerItem>
             );
           })}
@@ -115,31 +158,37 @@ export default function WhyProjectCallsPage() {
       </section>
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeInUp className="rounded-[2rem] bg-[#4A1829] text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center md:text-left">
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold">
-              Ready to Streamline Your Opportunity Pipeline?
-            </h2>
-            <p className="text-sm text-white/80">
-              Start free today or unlock full tender specifications with Premium.
-            </p>
+        <MotionCard>
+          <div className="rounded-[2rem] bg-[#4A1829] text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md hover:shadow-xl transition-shadow">
+            <div className="space-y-2 text-center md:text-left">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold">
+                Ready to Streamline Your Opportunity Pipeline?
+              </h2>
+              <p className="text-sm text-white/80">
+                Start free today or unlock full tender specifications with Premium.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  to="/projects"
+                  className="inline-block px-6 py-3 rounded-full bg-[#F8E9E9] text-[#292526] text-sm font-semibold hover:bg-white transition-colors"
+                >
+                  Explore Projects
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  to="/signup"
+                  className="btn-rose-gradient px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+                >
+                  Get Started
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              to="/projects"
-              className="px-6 py-3 rounded-full bg-[#F8E9E9] text-[#292526] text-sm font-semibold hover:bg-white transition-colors"
-            >
-              Explore Projects
-            </Link>
-            <Link
-              to="/signup"
-              className="btn-rose-gradient px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2"
-            >
-              Get Started
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </FadeInUp>
+        </MotionCard>
       </section>
 
       <NewsletterSection />
