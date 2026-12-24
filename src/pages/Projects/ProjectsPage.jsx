@@ -1,8 +1,23 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Filter, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, Filter, RotateCcw, Search } from 'lucide-react';
+import projectsHeroBgImg from '../../assets/projects-hero-bg.jpg';
 import ProjectCard from '../../components/cards/ProjectCard';
-import { FadeInUp, StaggerContainer, StaggerItem } from '../../components/animations/MotionPrimitives';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select';
+import {
+  AnimatedWords,
+  FadeInUp,
+  StaggerContainer,
+  StaggerItem,
+  easeEditorial,
+} from '../../components/animations/MotionPrimitives';
 import { CARIBBEAN_LOCATIONS } from '../../data/seedData';
 import { useData } from '../../context/DataContext';
 
@@ -63,24 +78,72 @@ export default function ProjectsPage() {
   const hasMore = visibleCount < filteredProjects.length;
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      {/* Header */}
-      <FadeInUp className="rounded-[2rem] bg-[#F8E9E9]/70 border border-[#EADBDD] p-8 sm:p-12 text-center space-y-3">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#EADBDD] text-xs font-semibold uppercase tracking-widest text-[#B64F76]">
-          <SlidersHorizontal className="w-3.5 h-3.5" />
-          Live Opportunity Directory
-        </span>
-        <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#292526]">
-          Explore Caribbean Project Calls
-        </h1>
-        <p className="text-sm sm:text-base text-[#292526]/75 max-w-2xl mx-auto">
-          Filter active consulting, procurement, services, and civil works tenders across the
-          Caribbean. Note: Demo listings are illustrative of regional opportunities.
-        </p>
-      </FadeInUp>
+    <div className="space-y-12 pb-12">
+      {/* Hero Section */}
+      <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex items-center justify-center overflow-hidden">
+        <motion.img
+          src={projectsHeroBgImg}
+          alt="Modern sustainable Caribbean coastal buildings at golden hour sunset"
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.2, ease: easeEditorial }}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#292526]/65 via-[#292526]/55 to-[#292526]/75"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white space-y-4">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+            <AnimatedWords words={['Explore', 'Caribbean', 'Project', 'Calls']} />
+          </h1>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: easeEditorial }}
+            className="text-lg sm:text-xl font-semibold text-white/95"
+          >
+            Live Opportunity Directory.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.3, ease: easeEditorial }}
+            className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl mx-auto"
+          >
+            Filter active consulting, procurement, services, and civil works tenders across the
+            Caribbean. Note: Demo listings are illustrative of regional opportunities.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.4, ease: easeEditorial }}
+            className="flex flex-wrap items-center justify-center gap-4 pt-3"
+          >
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <a
+                href="#projects-directory"
+                className="btn-rose-gradient inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold shadow-lg"
+              >
+                Browse Live Tenders
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                to="/pricing"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                View Membership Plans
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
 
-      {/* Filter Bar */}
-      <div className="editorial-card p-6 space-y-5">
+      <div id="projects-directory" className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Filter Bar */}
+        <FadeInUp className="editorial-card p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
           {/* Search */}
           <div className="lg:col-span-4 relative">
@@ -99,56 +162,62 @@ export default function ProjectsPage() {
 
           {/* Category */}
           <div className="lg:col-span-3">
-            <select
+            <Select
               value={selectedCategory}
-              onChange={(e) => {
-                setSelectedCategory(e.target.value);
+              onValueChange={(val) => {
+                setSelectedCategory(val);
                 setVisibleCount(PAGE_SIZE);
               }}
-              aria-label="Filter by category"
-              className="w-full px-4 py-3 rounded-full bg-[#FFF9F5] border border-[#EADBDD] text-sm focus:outline-none focus:border-[#B64F76]"
             >
-              <option value="All">All Categories</option>
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger aria-label="Filter by category" className="rounded-full">
+                <SelectValue placeholder="All Categories" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="All">All Categories</SelectItem>
+                {categories.map((cat) => (
+                  <SelectItem key={cat} value={cat}>
+                    {cat}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Location */}
           <div className="lg:col-span-3">
-            <select
+            <Select
               value={selectedLocation}
-              onChange={(e) => {
-                setSelectedLocation(e.target.value);
+              onValueChange={(val) => {
+                setSelectedLocation(val);
                 setVisibleCount(PAGE_SIZE);
               }}
-              aria-label="Filter by location"
-              className="w-full px-4 py-3 rounded-full bg-[#FFF9F5] border border-[#EADBDD] text-sm focus:outline-none focus:border-[#B64F76]"
             >
-              <option value="All">All Locations</option>
-              {CARIBBEAN_LOCATIONS.map((loc) => (
-                <option key={loc} value={loc}>
-                  {loc}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger aria-label="Filter by location" className="rounded-full">
+                <SelectValue placeholder="All Locations" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="All">All Locations</SelectItem>
+                {CARIBBEAN_LOCATIONS.map((loc) => (
+                  <SelectItem key={loc} value={loc}>
+                    {loc}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Sort */}
           <div className="lg:col-span-2">
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              aria-label="Sort projects"
-              className="w-full px-4 py-3 rounded-full bg-[#FFF9F5] border border-[#EADBDD] text-sm focus:outline-none focus:border-[#B64F76]"
-            >
-              <option value="latest">Sort: Latest</option>
-              <option value="oldest">Sort: Oldest</option>
-              <option value="relevant">Sort: Relevant</option>
-            </select>
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger aria-label="Sort projects" className="rounded-full">
+                <SelectValue placeholder="Sort: Latest" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="latest">Sort: Latest</SelectItem>
+                <SelectItem value="oldest">Sort: Oldest</SelectItem>
+                <SelectItem value="relevant">Sort: Relevant</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
 
@@ -183,7 +252,7 @@ export default function ProjectsPage() {
             Clear Filters
           </button>
         </div>
-      </div>
+      </FadeInUp>
 
       {/* Results Grid */}
       {displayedProjects.length > 0 ? (
@@ -197,19 +266,21 @@ export default function ProjectsPage() {
           </StaggerContainer>
 
           {hasMore && (
-            <div className="text-center">
-              <button
+            <FadeInUp className="text-center">
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                 className="btn-rose-gradient px-8 py-3.5 rounded-full text-sm font-semibold cursor-pointer"
               >
                 Load More Opportunities
-              </button>
-            </div>
+              </motion.button>
+            </FadeInUp>
           )}
         </div>
       ) : (
-        <div className="editorial-card p-12 text-center space-y-4">
+        <FadeInUp className="editorial-card p-12 text-center space-y-4">
           <Filter className="w-10 h-10 text-[#B64F76]/60 mx-auto" />
           <h3 className="font-serif text-2xl font-semibold text-[#292526]">
             No Matching Projects Found
@@ -218,15 +289,18 @@ export default function ProjectsPage() {
             Try clearing your filters or broadening your search terms to view all available regional
             opportunities.
           </p>
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
             onClick={clearFilters}
             className="btn-rose-gradient px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
           >
             Reset All Filters
-          </button>
-        </div>
+          </motion.button>
+        </FadeInUp>
       )}
+      </div>
     </div>
   );
 }

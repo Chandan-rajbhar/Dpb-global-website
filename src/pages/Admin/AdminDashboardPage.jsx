@@ -14,6 +14,13 @@ import {
   Users,
 } from 'lucide-react';
 import BrandLogo from '../../components/common/BrandLogo';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select';
 import { CARIBBEAN_LOCATIONS } from '../../data/seedData';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
@@ -287,44 +294,56 @@ export default function AdminDashboardPage() {
                   onChange={(e) => setProjForm({ ...projForm, organization: e.target.value })}
                   className="px-4 py-2.5 rounded-xl bg-[#FFF9F5] border border-[#EADBDD] text-sm"
                 />
-                <select
+                <Select
                   value={projForm.location}
-                  onChange={(e) => setProjForm({ ...projForm, location: e.target.value })}
-                  className="px-4 py-2.5 rounded-xl bg-[#FFF9F5] border border-[#EADBDD] text-sm"
+                  onValueChange={(val) => setProjForm({ ...projForm, location: val })}
                 >
-                  {CARIBBEAN_LOCATIONS.map((loc) => (
-                    <option key={loc} value={loc}>
-                      {loc}
-                    </option>
-                  ))}
-                </select>
-                <select
+                  <SelectTrigger className="rounded-xl py-2.5">
+                    <SelectValue placeholder="Select location" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CARIBBEAN_LOCATIONS.map((loc) => (
+                      <SelectItem key={loc} value={loc}>
+                        {loc}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select
                   value={projForm.category}
-                  onChange={(e) => setProjForm({ ...projForm, category: e.target.value })}
-                  className="px-4 py-2.5 rounded-xl bg-[#FFF9F5] border border-[#EADBDD] text-sm"
+                  onValueChange={(val) => setProjForm({ ...projForm, category: val })}
                 >
-                  {categories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
+                  <SelectTrigger className="rounded-xl py-2.5">
+                    <SelectValue placeholder="Select category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {categories.map((cat) => (
+                      <SelectItem key={cat} value={cat}>
+                        {cat}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
                 <input
                   type="date"
                   value={projForm.deadline}
                   onChange={(e) => setProjForm({ ...projForm, deadline: e.target.value })}
                   className="px-4 py-2.5 rounded-xl bg-[#FFF9F5] border border-[#EADBDD] text-sm"
                 />
-                <select
+                <Select
                   value={projForm.status}
-                  onChange={(e) => setProjForm({ ...projForm, status: e.target.value })}
-                  className="px-4 py-2.5 rounded-xl bg-[#FFF9F5] border border-[#EADBDD] text-sm"
+                  onValueChange={(val) => setProjForm({ ...projForm, status: val })}
                 >
-                  <option value="open">Status: Open</option>
-                  <option value="closing_soon">Status: Closing Soon</option>
-                  <option value="closed">Status: Closed</option>
-                  <option value="draft">Status: Draft</option>
-                </select>
+                  <SelectTrigger className="rounded-xl py-2.5">
+                    <SelectValue placeholder="Select status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="open">Status: Open</SelectItem>
+                    <SelectItem value="closing_soon">Status: Closing Soon</SelectItem>
+                    <SelectItem value="closed">Status: Closed</SelectItem>
+                    <SelectItem value="draft">Status: Draft</SelectItem>
+                  </SelectContent>
+                </Select>
                 <input
                   placeholder="Official Source URL"
                   value={projForm.source_url}
@@ -490,15 +509,19 @@ export default function AdminDashboardPage() {
                   onChange={(e) => setArtForm({ ...artForm, title: e.target.value })}
                   className="px-4 py-2.5 rounded-xl bg-[#FFF9F5] border border-[#EADBDD] text-sm sm:col-span-2"
                 />
-                <select
+                <Select
                   value={artForm.category}
-                  onChange={(e) => setArtForm({ ...artForm, category: e.target.value })}
-                  className="px-4 py-2.5 rounded-xl bg-[#FFF9F5] border border-[#EADBDD] text-sm"
+                  onValueChange={(val) => setArtForm({ ...artForm, category: val })}
                 >
-                  <option value="Articles">Articles</option>
-                  <option value="News & Developments">News & Developments</option>
-                  <option value="Tender Tips">Tender Tips</option>
-                </select>
+                  <SelectTrigger className="rounded-xl py-2.5">
+                    <SelectValue placeholder="Select category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Articles">Articles</SelectItem>
+                    <SelectItem value="News & Developments">News &amp; Developments</SelectItem>
+                    <SelectItem value="Tender Tips">Tender Tips</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
               <input
                 required
@@ -589,15 +612,21 @@ export default function AdminDashboardPage() {
                       <h3 className="font-serif text-lg font-semibold text-[#292526]">
                         {inq.subject}
                       </h3>
-                      <select
-                        value={inq.status}
-                        onChange={(e) => updateInquiryStatus(inq.id, e.target.value)}
-                        className="px-3 py-1 rounded-full bg-[#F8E9E9] text-xs font-semibold text-[#B64F76]"
-                      >
-                        <option value="new">New</option>
-                        <option value="reviewed">Reviewed</option>
-                        <option value="resolved">Resolved</option>
-                      </select>
+                      <div className="w-36">
+                        <Select
+                          value={inq.status}
+                          onValueChange={(val) => updateInquiryStatus(inq.id, val)}
+                        >
+                          <SelectTrigger className="rounded-full bg-[#F8E9E9] border-[#EADBDD] py-1.5 px-3 text-xs font-semibold text-[#B64F76]">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="new">New</SelectItem>
+                            <SelectItem value="reviewed">Reviewed</SelectItem>
+                            <SelectItem value="resolved">Resolved</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
                     </div>
                     <p className="text-xs text-[#292526]/65">
                       From: {inq.full_name} ({inq.email})

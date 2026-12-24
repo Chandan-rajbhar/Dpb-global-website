@@ -1,7 +1,21 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { CheckCircle2, Globe, Mail, MapPin, Send, Share2 } from 'lucide-react';
-import { FadeInUp } from '../../components/animations/MotionPrimitives';
+import { Link } from 'react-router-dom';
+import { Controller, useForm } from 'react-hook-form';
+import { motion } from 'framer-motion';
+import { ArrowRight, CheckCircle2, Globe, Mail, MapPin, Send, Share2 } from 'lucide-react';
+import contactHeroBgImg from '../../assets/contact-hero-bg.jpg';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select';
+import {
+  AnimatedWords,
+  MotionCard,
+  easeEditorial,
+} from '../../components/animations/MotionPrimitives';
 import { useData } from '../../context/DataContext';
 
 export default function ContactPage() {
@@ -11,6 +25,7 @@ export default function ContactPage() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -28,23 +43,74 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-      <FadeInUp className="rounded-[2.25rem] bg-[#F8E9E9]/70 border border-[#EADBDD] p-8 sm:p-12 text-center space-y-3">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B64F76]">
-          Get in Touch
-        </span>
-        <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#292526]">
-          Contact Project Calls
-        </h1>
-        <p className="text-sm sm:text-base text-[#292526]/75 max-w-xl mx-auto">
-          Have questions about a subscription, submitting a tender notice, or partnering across the
-          Caribbean? Send us a message.
-        </p>
-      </FadeInUp>
+    <div className="space-y-12 pb-12">
+      {/* Hero Section */}
+      <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex items-center justify-center overflow-hidden">
+        <motion.img
+          src={contactHeroBgImg}
+          alt="Modern Caribbean consulting office terrace at golden hour sunset"
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.2, ease: easeEditorial }}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#292526]/65 via-[#292526]/55 to-[#292526]/75"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white space-y-4">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+            <AnimatedWords words={['Contact', 'Project', 'Calls']} />
+          </h1>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: easeEditorial }}
+            className="text-lg sm:text-xl font-semibold text-white/95"
+          >
+            Get in Touch.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.3, ease: easeEditorial }}
+            className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl mx-auto"
+          >
+            Have questions about a subscription, submitting a tender notice, or partnering across
+            the Caribbean? Send us a message and our team will respond within one business day.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.4, ease: easeEditorial }}
+            className="flex flex-wrap items-center justify-center gap-4 pt-3"
+          >
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <a
+                href="#contact-form"
+                className="btn-rose-gradient inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold shadow-lg"
+              >
+                Send a Message
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                to="/faq"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                Read FAQs
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Info Panel */}
-        <div className="lg:col-span-5 rounded-[1.75rem] bg-[#4A1829] text-white p-8 sm:p-10 space-y-8 flex flex-col justify-between">
+      <div id="contact-form" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Info Panel */}
+          <MotionCard className="lg:col-span-5">
+            <div className="rounded-[1.75rem] bg-[#4A1829] text-white p-8 sm:p-10 space-y-8 flex flex-col justify-between h-full shadow-md hover:shadow-xl transition-shadow">
           <div className="space-y-4">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#F8E9E9]">
               Direct Support
@@ -72,7 +138,9 @@ export default function ContactPage() {
           </div>
 
           <div className="flex items-center gap-3 pt-4 border-t border-white/15">
-            <a
+            <motion.a
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
               href="https://www.linkedin.com"
               target="_blank"
               rel="noreferrer"
@@ -80,8 +148,10 @@ export default function ContactPage() {
               className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#B64F76] transition-colors"
             >
               <Share2 className="w-4 h-4" />
-            </a>
-            <a
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
               href="https://projectcalls.com"
               target="_blank"
               rel="noreferrer"
@@ -89,14 +159,21 @@ export default function ContactPage() {
               className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#B64F76] transition-colors"
             >
               <Globe className="w-4 h-4" />
-            </a>
+            </motion.a>
           </div>
-        </div>
+            </div>
+          </MotionCard>
 
-        {/* Form */}
-        <div className="lg:col-span-7 editorial-card p-8 sm:p-10">
+          {/* Form */}
+          <MotionCard delay={0.1} className="lg:col-span-7">
+            <div className="editorial-card p-8 sm:p-10 h-full">
           {submitted ? (
-            <div className="py-12 text-center space-y-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.35, ease: easeEditorial }}
+              className="py-12 text-center space-y-4"
+            >
               <CheckCircle2 className="w-12 h-12 text-[#B64F76] mx-auto" />
               <h3 className="font-serif text-2xl font-semibold text-[#292526]">
                 Message Received
@@ -104,14 +181,16 @@ export default function ContactPage() {
               <p className="text-sm text-[#292526]/75 max-w-md mx-auto">
                 Thank you for reaching out! Our team has logged your inquiry and will reply shortly.
               </p>
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setSubmitted(false)}
                 className="btn-rose-gradient px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
               >
                 Send Another Message
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -151,21 +230,28 @@ export default function ContactPage() {
                 <label className="text-xs font-semibold uppercase tracking-wider text-[#292526]/75">
                   Subject
                 </label>
-                <select
-                  {...register('subject', { required: 'Please choose a subject' })}
-                  defaultValue=""
-                  className="w-full px-4 py-3 rounded-2xl bg-[#FFF9F5] border border-[#EADBDD] text-sm focus:outline-none focus:border-[#B64F76]"
-                >
-                  <option value="" disabled>
-                    —Please choose an option—
-                  </option>
-                  <option value="Comment">Comment</option>
-                  <option value="Project Opportunity">Project Opportunity</option>
-                  <option value="Broken link">Broken link</option>
-                  <option value="Query/Question">Query/Question</option>
-                  <option value="Request for Information">Request for Information</option>
-                  <option value="Other">Other</option>
-                </select>
+                <Controller
+                  name="subject"
+                  control={control}
+                  rules={{ required: 'Please choose a subject' }}
+                  render={({ field }) => (
+                    <Select value={field.value || ''} onValueChange={field.onChange}>
+                      <SelectTrigger className="rounded-2xl">
+                        <SelectValue placeholder="—Please choose an option—" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Comment">Comment</SelectItem>
+                        <SelectItem value="Project Opportunity">Project Opportunity</SelectItem>
+                        <SelectItem value="Broken link">Broken link</SelectItem>
+                        <SelectItem value="Query/Question">Query/Question</SelectItem>
+                        <SelectItem value="Request for Information">
+                          Request for Information
+                        </SelectItem>
+                        <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
                 {errors.subject && (
                   <p className="text-xs text-rose-600">{errors.subject.message}</p>
                 )}
@@ -191,16 +277,20 @@ export default function ContactPage() {
 
               {errorMsg && <p className="text-sm text-rose-600">{errorMsg}</p>}
 
-              <button
+              <motion.button
                 type="submit"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
                 disabled={isSubmitting}
                 className="btn-rose-gradient px-8 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
                 <Send className="w-4 h-4" />
-              </button>
+              </motion.button>
             </form>
           )}
+            </div>
+          </MotionCard>
         </div>
       </div>
     </div>
