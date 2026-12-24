@@ -302,19 +302,11 @@ export default function DashboardLayout() {
 
             <Link
               to="/"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                darkMode
-                  ? 'border-[#352A2E] text-[#E87CA3] hover:bg-[#2A1B21]'
-                  : 'border-[#EADBDD] text-[#B64F76] hover:bg-[#F8E9E9]/60'
-              }`}
+              className="btn-rose-gradient inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold shadow-xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Public Site</span>
+              <span className="hidden sm:inline">Back to Site</span>
             </Link>
-
-            <span className="px-3 py-1 rounded-full bg-[#B64F76]/15 text-[#B64F76] text-xs font-semibold capitalize">
-              {user?.plan?.replace('_', ' ') || 'Basic'}
-            </span>
           </div>
         </header>
 
