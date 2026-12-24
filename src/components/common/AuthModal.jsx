@@ -269,29 +269,45 @@ export default function AuthModal() {
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
-                {/* Quick Demo Action (User Only) */}
+                {/* Quick Demo Actions (User & Admin) */}
                 <div className="pt-2">
                   <div className="relative flex items-center justify-center mb-3">
                     <span className="border-t border-[#EADBDD] w-full" />
                     <span className="bg-[#FFF9F5] px-3 text-[11px] text-[#292526]/55 whitespace-nowrap">
-                      Quick User Login
+                      Quick Demo Login
                     </span>
                     <span className="border-t border-[#EADBDD] w-full" />
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      loginForm.setValue('email', 'consultant@projectcalls.com');
-                      loginForm.setValue('password', 'Password123!');
-                      onLoginSubmit({
-                        email: 'consultant@projectcalls.com',
-                        password: 'Password123!',
-                      });
-                    }}
-                    className="w-full py-2.5 px-4 rounded-2xl bg-white border border-[#EADBDD] text-xs font-semibold text-[#B64F76] hover:border-[#B64F76] hover:bg-[#F8E9E9]/50 transition-colors cursor-pointer"
-                  >
-                    Quick Login as User
-                  </button>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        loginForm.setValue('email', 'consultant@projectcalls.com');
+                        loginForm.setValue('password', 'Password123!');
+                        onLoginSubmit({
+                          email: 'consultant@projectcalls.com',
+                          password: 'Password123!',
+                        });
+                      }}
+                      className="w-full py-2.5 px-4 rounded-2xl bg-white border border-[#EADBDD] text-xs font-semibold text-[#B64F76] hover:border-[#B64F76] hover:bg-[#F8E9E9]/50 transition-colors cursor-pointer"
+                    >
+                      Quick Login as User
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        loginForm.setValue('email', 'admin@projectcalls.com');
+                        loginForm.setValue('password', 'AdminPassword123!');
+                        onLoginSubmit({
+                          email: 'admin@projectcalls.com',
+                          password: 'AdminPassword123!',
+                        });
+                      }}
+                      className="w-full py-2.5 px-4 rounded-2xl bg-[#4A1829] text-white text-xs font-semibold hover:opacity-95 transition-opacity cursor-pointer"
+                    >
+                      Quick Login as Admin
+                    </button>
+                  </div>
                 </div>
               </form>
             ) : (
