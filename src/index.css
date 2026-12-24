@@ -15,7 +15,9 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
+    overflow-x: hidden;
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     color: #292526;

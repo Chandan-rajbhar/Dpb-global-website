@@ -10,7 +10,7 @@ export default function MainLayout() {
   const outlet = useOutlet();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9F5] text-[#292526]">
+    <div className="min-h-screen flex flex-col bg-[#FFF9F5] text-[#292526] overflow-x-hidden">
       <Navbar />
       <main className="flex-1">
         <AnimatePresence mode="wait">
