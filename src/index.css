@@ -78,7 +78,7 @@ html.dark header {
   border-color: #352A2E !important;
 }
 
-html.dark [class*="bg-[#FFF9F5]"] {
+html.dark .bg-\[\#FFF9F5\] {
   background-color: #141012 !important;
 }
 
@@ -92,7 +92,32 @@ html.dark .editorial-card {
   color: #292526 !important;
 }
 
-html.dark [class*="bg-[#F8E9E9]"],
+/* Dashboard dark-mode surfaces so sidebar & header match the dark canvas */
+html.dark .dashboard-sidebar,
+html.dark .dashboard-header {
+  background-color: #1B1417 !important;
+  border-color: #352A2E !important;
+  color: #FAF4F4 !important;
+}
+
+html.dark .dashboard-sidebar .text-\[\#292526\],
+html.dark .dashboard-header .text-\[\#292526\] {
+  color: #FAF4F4 !important;
+}
+
+html.dark .dashboard-sidebar .text-\[\#292526\]\/80,
+html.dark .dashboard-sidebar .text-\[\#292526\]\/70,
+html.dark .dashboard-sidebar .text-\[\#292526\]\/60,
+html.dark .dashboard-header .text-\[\#292526\]\/70 {
+  color: #C4B3B9 !important;
+}
+
+html.dark .dashboard-sidebar .border-\[\#EADBDD\],
+html.dark .dashboard-header .border-\[\#EADBDD\] {
+  border-color: #352A2E !important;
+}
+
+html.dark .bg-\[\#F8E9E9\],
 html.dark .editorial-surface {
   background-color: #2A1B21 !important;
   border-color: #422A33 !important;
@@ -149,12 +174,12 @@ html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-whit
   color: #B64F76 !important;
 }
 
-html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) [class*="bg-[#F8E9E9]"] {
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) .bg-\[\#F8E9E9\] {
   background-color: #F8E9E9 !important;
   border-color: #EADBDD !important;
 }
 
-html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) [class*="bg-[#FFF9F5]"],
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) .bg-\[\#FFF9F5\],
 html.dark .editorial-card input,
 html.dark .editorial-card textarea,
 html.dark .editorial-card [role="combobox"] {

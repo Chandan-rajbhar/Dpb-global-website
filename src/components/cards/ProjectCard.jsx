@@ -46,22 +46,22 @@ export default function ProjectCard({ project }) {
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25 }}
-      className="editorial-card p-6 flex flex-col justify-between gap-5 transition-shadow hover:shadow-lg"
+      className="editorial-card p-5 h-full flex flex-col justify-between gap-4 transition-shadow hover:shadow-lg"
     >
-      <div className="space-y-4">
-        <div className="flex items-start justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F8E9E9] text-[#B64F76]">
-            <Icon className="w-3.5 h-3.5" />
-            {project.category}
+      <div className="space-y-3.5">
+        <div className="flex items-center justify-between gap-1.5">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F8E9E9] text-[#B64F76] whitespace-nowrap min-w-0 truncate">
+            <Icon className="w-3 h-3 shrink-0" />
+            <span className="truncate">{project.category}</span>
           </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             {project.is_premium_only && (
               <span
                 title="Full details unlocked for Premium members"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#FFF9F5] border border-[#EADBDD] text-[#292526]/75"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium bg-[#FFF9F5] border border-[#EADBDD] text-[#292526]/75 whitespace-nowrap"
               >
-                <Lock className="w-3 h-3 text-[#B64F76]" />
+                <Lock className="w-2.5 h-2.5 text-[#B64F76]" />
                 Premium
               </span>
             )}
@@ -69,7 +69,7 @@ export default function ProjectCard({ project }) {
               type="button"
               onClick={handleBookmark}
               aria-label={isSaved ? 'Remove bookmark' : 'Save project'}
-              className={`p-2 rounded-full border transition-colors cursor-pointer ${
+              className={`p-1.5 rounded-full border transition-colors cursor-pointer ${
                 isSaved
                   ? 'bg-[#B64F76] border-[#B64F76] text-white'
                   : 'bg-[#FFF9F5] border-[#EADBDD] text-[#292526]/65 hover:text-[#B64F76]'
@@ -82,39 +82,42 @@ export default function ProjectCard({ project }) {
 
         <div>
           <Link to={`/projects/${project.id}`} className="group">
-            <h3 className="font-serif text-xl font-semibold text-[#292526] group-hover:text-[#B64F76] transition-colors leading-snug">
+            <h3 className="font-serif text-lg font-semibold text-[#292526] group-hover:text-[#B64F76] transition-colors leading-snug line-clamp-2">
               {project.title}
             </h3>
           </Link>
-          <p className="mt-2 text-sm text-[#292526]/70 line-clamp-2 leading-relaxed">
+          <p className="mt-2 text-xs text-[#292526]/70 line-clamp-2 leading-relaxed">
             {project.short_description}
           </p>
         </div>
       </div>
 
-      <div className="space-y-4 pt-3 border-t border-[#EADBDD]/70">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#292526]/75">
-          <div className="flex items-center gap-1.5 truncate">
-            <Building2 className="w-3.5 h-3.5 text-[#B64F76] shrink-0" />
-            <span className="truncate">{project.organization}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#B64F76] shrink-0" />
-            <span>
-              {project.location}
-              {project.is_remote ? ' • Remote' : ''}
+      <div className="space-y-3.5 pt-3 border-t border-[#EADBDD]/70">
+        <div className="grid grid-cols-1 gap-1.5 text-[11px] text-[#292526]/75">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 truncate">
+              <Building2 className="w-3.5 h-3.5 text-[#B64F76] shrink-0" />
+              <span className="truncate">{project.organization}</span>
+            </span>
+            <span className="flex items-center gap-1 shrink-0">
+              <MapPin className="w-3.5 h-3.5 text-[#B64F76] shrink-0" />
+              <span>
+                {project.location}
+                {project.is_remote ? ' • Remote' : ''}
+              </span>
             </span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#B64F76] shrink-0" />
-            <span>Posted: {project.published_date}</span>
-          </div>
-          {project.deadline && (
-            <div className="flex items-center gap-1.5 font-medium text-[#292526]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 whitespace-nowrap">
               <Calendar className="w-3.5 h-3.5 text-[#B64F76] shrink-0" />
-              <span>Deadline: {project.deadline}</span>
-            </div>
-          )}
+              <span>Posted: {project.published_date}</span>
+            </span>
+            {project.deadline && (
+              <span className="flex items-center gap-1 font-medium text-[#292526] whitespace-nowrap">
+                <span>Due: {project.deadline}</span>
+              </span>
+            )}
+          </div>
         </div>
 
         <Link
