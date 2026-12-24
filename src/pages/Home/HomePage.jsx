@@ -419,17 +419,31 @@ export default function HomePage() {
                 </AnimatePresence>
               </div>
 
-              <div className="flex items-center justify-center gap-2.5 pt-2">
-                {activeTestimonials.map((t, idx) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setActiveTestimonial(idx)}
-                    aria-label={`View testimonial from ${t.author_name}`}
-                    className={`h-2.5 rounded-full transition-all cursor-pointer ${idx === activeTestimonial ? 'w-8 bg-[#F8E9E9]' : 'w-2.5 bg-white/30'
+              <div className="flex items-center justify-center gap-3 pt-2">
+                {activeTestimonials.map((t, idx) => {
+                  const isActive = idx === activeTestimonial;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setActiveTestimonial(idx)}
+                      aria-label={`View testimonial from ${t.author_name}`}
+                      className={`relative h-2.5 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
+                        isActive ? 'w-16 bg-white/25' : 'w-2.5 bg-white/30 hover:bg-white/50'
                       }`}
-                  />
-                ))}
+                    >
+                      {isActive && (
+                        <motion.span
+                          key={`progress-${activeTestimonial}-${isPaused}`}
+                          initial={{ width: '0%' }}
+                          animate={{ width: isPaused ? '0%' : '100%' }}
+                          transition={{ duration: isPaused ? 0 : 5, ease: 'linear' }}
+                          className="absolute inset-y-0 left-0 rounded-full bg-[#F8E9E9]"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
