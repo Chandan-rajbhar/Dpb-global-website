@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Bookmark,
@@ -20,9 +20,8 @@ import { FadeInUp } from '../../components/animations/MotionPrimitives';
 
 export default function ProjectDetailsPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const { projects } = useData();
-  const { user, isPremium, savedProjectIds, toggleSavedProject } = useAuth();
+  const { user, isPremium, savedProjectIds, toggleSavedProject, openAuthModal } = useAuth();
   const [copied, setCopied] = useState(false);
 
   const project = projects.find((p) => p.id === id);
@@ -50,7 +49,7 @@ export default function ProjectDetailsPage() {
 
   async function handleBookmark() {
     if (!user) {
-      navigate('/login');
+      openAuthModal('login');
       return;
     }
     await toggleSavedProject(project.id);
@@ -259,12 +258,13 @@ export default function ProjectDetailsPage() {
                 Upgrade to Premium
               </Link>
               {!user && (
-                <Link
-                  to="/login"
-                  className="px-7 py-3 rounded-full text-sm font-semibold bg-white border border-[#EADBDD] text-[#292526] hover:border-[#B64F76]"
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('login')}
+                  className="px-7 py-3 rounded-full text-sm font-semibold bg-white border border-[#EADBDD] text-[#292526] hover:border-[#B64F76] cursor-pointer"
                 >
                   Login to Your Account
-                </Link>
+                </button>
               )}
             </div>
           </div>

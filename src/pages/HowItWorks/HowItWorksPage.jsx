@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { FadeInUp, StaggerContainer, StaggerItem } from '../../components/animations/MotionPrimitives';
 import NewsletterSection from '../../components/forms/NewsletterSection';
+import { useAuth } from '../../context/AuthContext';
 
 const STEPS = [
   {
@@ -57,6 +58,8 @@ const STEPS = [
 ];
 
 export default function HowItWorksPage() {
+  const { openAuthModal } = useAuth();
+
   return (
     <div className="space-y-16 py-12">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -101,13 +104,14 @@ export default function HowItWorksPage() {
         </StaggerContainer>
 
         <div className="mt-10 text-center flex flex-wrap justify-center gap-4">
-          <Link
-            to="/signup"
-            className="btn-rose-gradient px-8 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+          <button
+            type="button"
+            onClick={() => openAuthModal('signup')}
+            className="btn-rose-gradient px-8 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
           >
             Create Your Free Account
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          </button>
           <Link
             to="/projects"
             className="px-8 py-3.5 rounded-full text-sm font-semibold border border-[#EADBDD] bg-white text-[#292526] hover:border-[#B64F76]"

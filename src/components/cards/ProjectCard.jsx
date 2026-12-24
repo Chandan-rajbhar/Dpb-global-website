@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -28,8 +28,7 @@ function getCategoryIcon(category) {
 }
 
 export default function ProjectCard({ project }) {
-  const { user, savedProjectIds, toggleSavedProject } = useAuth();
-  const navigate = useNavigate();
+  const { user, savedProjectIds, toggleSavedProject, openAuthModal } = useAuth();
   const Icon = getCategoryIcon(project.category);
   const isSaved = savedProjectIds.includes(project.id);
 
@@ -37,7 +36,7 @@ export default function ProjectCard({ project }) {
     e.preventDefault();
     e.stopPropagation();
     if (!user) {
-      navigate('/login');
+      openAuthModal('login');
       return;
     }
     await toggleSavedProject(project.id);

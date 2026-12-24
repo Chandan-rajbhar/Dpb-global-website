@@ -488,12 +488,13 @@ export default function HomePage() {
                   </li>
                 </ul>
               </div>
-              <Link
-                to="/signup"
-                className="w-full text-center py-3 rounded-full border border-[#EADBDD] bg-[#FFF9F5] text-sm font-semibold text-[#292526] hover:border-[#B64F76] hover:text-[#B64F76] transition-colors"
+              <button
+                type="button"
+                onClick={() => openAuthModal('signup')}
+                className="w-full text-center py-3 rounded-full border border-[#EADBDD] bg-[#FFF9F5] text-sm font-semibold text-[#292526] hover:border-[#B64F76] hover:text-[#B64F76] transition-colors cursor-pointer"
               >
                 Get Started Free
-              </Link>
+              </button>
             </motion.div>
           </FadeInUp>
 

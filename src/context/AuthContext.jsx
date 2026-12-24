@@ -281,7 +281,7 @@ export function AuthProvider({ children }) {
   async function sendPasswordReset(email) {
     if (isSupabaseConfigured && supabase) {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/login`,
+        redirectTo: `${window.location.origin}/`,
       });
       if (error) throw error;
       return true;

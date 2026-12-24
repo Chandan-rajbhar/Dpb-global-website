@@ -17,8 +17,6 @@ import ArticleDetailsPage from './pages/Articles/ArticleDetailsPage';
 import PricingPage from './pages/Pricing/PricingPage';
 import FAQPage from './pages/FAQ/FAQPage';
 import ContactPage from './pages/Contact/ContactPage';
-import LoginPage from './pages/Login/LoginPage';
-import SignupPage from './pages/Signup/SignupPage';
 import AdminDashboardPage from './pages/Admin/AdminDashboardPage';
 import {
   DashboardBrowseProjects,
@@ -60,10 +58,6 @@ export default function App() {
               <Route path="/faq" element={<FAQPage />} />
               <Route path="/contact" element={<ContactPage />} />
             </Route>
-
-            {/* Auth Pages */}
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/signup" element={<SignupPage />} />
 
             {/* Protected User Dashboard */}
             <Route element={<ProtectedRoute />}>

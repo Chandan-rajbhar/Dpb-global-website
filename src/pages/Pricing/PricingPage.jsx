@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { CheckCircle2, CreditCard, Sparkles, XCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { FadeInUp } from '../../components/animations/MotionPrimitives';
@@ -11,8 +11,7 @@ export default function PricingPage() {
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [checkoutSuccess, setCheckoutSuccess] = useState('');
   const [checkoutError, setCheckoutError] = useState('');
-  const { user, payments, cancelSubscription } = useAuth();
-  const navigate = useNavigate();
+  const { user, payments, cancelSubscription, openAuthModal } = useAuth();
 
   const premiumPlanKey = billing === 'yearly' ? 'premium_yearly' : 'premium_monthly';
   const premiumPrice = billing === 'yearly' ? '$199' : '$20';
@@ -20,7 +19,7 @@ export default function PricingPage() {
 
   function handleSelectPremium() {
     if (!user) {
-      navigate('/signup');
+      openAuthModal('signup');
       return;
     }
     setCheckoutSuccess('');
@@ -147,12 +146,13 @@ export default function PricingPage() {
               {user.plan === 'basic' ? 'Active in Dashboard' : 'Go to Dashboard'}
             </Link>
           ) : (
-            <Link
-              to="/signup"
-              className="w-full text-center py-3 rounded-full border border-[#EADBDD] bg-[#FFF9F5] text-sm font-semibold text-[#292526] hover:border-[#B64F76]"
+            <button
+              type="button"
+              onClick={() => openAuthModal('signup')}
+              className="w-full text-center py-3 rounded-full border border-[#EADBDD] bg-[#FFF9F5] text-sm font-semibold text-[#292526] hover:border-[#B64F76] cursor-pointer"
             >
               Select Basic Plan
-            </Link>
+            </button>
           )}
           </motion.div>
         </FadeInUp>

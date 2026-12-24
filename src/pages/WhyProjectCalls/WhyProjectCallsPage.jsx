@@ -19,6 +19,7 @@ import {
   easeEditorial,
 } from '../../components/animations/MotionPrimitives';
 import NewsletterSection from '../../components/forms/NewsletterSection';
+import { useAuth } from '../../context/AuthContext';
 
 const BENEFITS = [
   {
@@ -60,6 +61,8 @@ const BENEFITS = [
 ];
 
 export default function WhyProjectCallsPage() {
+  const { openAuthModal } = useAuth();
+
   return (
     <div className="space-y-16 pb-12">
       {/* Hero Section */}
@@ -178,13 +181,14 @@ export default function WhyProjectCallsPage() {
                 </Link>
               </motion.div>
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                <Link
-                  to="/signup"
-                  className="btn-rose-gradient px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('signup')}
+                  className="btn-rose-gradient px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                </button>
               </motion.div>
             </div>
           </div>
