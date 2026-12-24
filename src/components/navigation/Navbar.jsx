@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LayoutDashboard, Menu, ShieldCheck, User, X } from 'lucide-react';
+import { Menu, ShieldCheck, User, X } from 'lucide-react';
+import { MdDarkMode, MdLightMode } from 'react-icons/md';
 import BrandLogo from '../common/BrandLogo';
 import { useAuth } from '../../context/AuthContext';
 
@@ -19,8 +20,24 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem('pc_theme_v1') === 'dark';
+    } catch {
+      return false;
+    }
+  });
   const { user, isAdmin, openAuthModal } = useAuth();
   const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    try {
+      localStorage.setItem('pc_theme_v1', darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [darkMode]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -77,6 +94,30 @@ export default function Navbar() {
 
           {/* Desktop Actions */}
           <div className="hidden xl:flex items-center gap-3">
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              onClick={() => setDarkMode((prev) => !prev)}
+              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                darkMode
+                  ? 'bg-[#2A1B21] border-[#4A363D] text-amber-300 hover:border-[#E87CA3]'
+                  : 'bg-white border-[#EADBDD] text-[#B64F76] hover:border-[#B64F76] hover:bg-[#F8E9E9]/50'
+              }`}
+            >
+              <motion.span
+                key={darkMode ? 'dark' : 'light'}
+                initial={{ rotate: -45, scale: 0.8, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 0.25 }}
+                className="flex items-center justify-center"
+              >
+                {darkMode ? <MdDarkMode className="w-5 h-5" /> : <MdLightMode className="w-5 h-5" />}
+              </motion.span>
+            </motion.button>
+
             {user ? (
               <>
                 {isAdmin && (
@@ -123,15 +164,32 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            type="button"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="xl:hidden inline-flex items-center justify-center p-2.5 rounded-full border border-[#EADBDD] bg-white text-[#292526] hover:text-[#B64F76] transition-colors cursor-pointer"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile Actions & Hamburger */}
+          <div className="xl:hidden flex items-center gap-2">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.94 }}
+              onClick={() => setDarkMode((prev) => !prev)}
+              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                darkMode
+                  ? 'bg-[#2A1B21] border-[#4A363D] text-amber-300'
+                  : 'bg-white border-[#EADBDD] text-[#B64F76]'
+              }`}
+            >
+              {darkMode ? <MdDarkMode className="w-5 h-5" /> : <MdLightMode className="w-5 h-5" />}
+            </motion.button>
+
+            <button
+              type="button"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="inline-flex items-center justify-center p-2.5 rounded-full border border-[#EADBDD] bg-white text-[#292526] hover:text-[#B64F76] transition-colors cursor-pointer"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 

@@ -57,3 +57,165 @@
   border: 1px solid #EADBDD;
   border-radius: 2rem;
 }
+
+/* Smooth Theme Transitions */
+body,
+header,
+.editorial-card,
+.editorial-surface {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark / Midnight Editorial Mode */
+html.dark,
+html.dark body {
+  background-color: #141012;
+  color: #FAF4F4;
+}
+
+html.dark header {
+  background-color: rgba(20, 16, 18, 0.92) !important;
+  border-color: #352A2E !important;
+}
+
+html.dark [class*="bg-[#FFF9F5]"] {
+  background-color: #141012 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/80,
+html.dark .bg-white\/90,
+html.dark .bg-white\/95,
+html.dark .editorial-card {
+  background-color: #FFFFFF !important;
+  border-color: #EADBDD !important;
+  color: #292526 !important;
+}
+
+html.dark [class*="bg-[#F8E9E9]"],
+html.dark .editorial-surface {
+  background-color: #2A1B21 !important;
+  border-color: #422A33 !important;
+}
+
+html.dark [class*="from-[#F8E9E9]"],
+html.dark [class*="via-[#FFF9F5]"],
+html.dark [class*="to-[#F8E9E9]"] {
+  background-image: linear-gradient(135deg, #25171C 0%, #141012 55%, #1E1519 100%) !important;
+}
+
+html.dark [class*="border-[#EADBDD]"] {
+  border-color: #352A2E !important;
+}
+
+html.dark .text-\[\#292526\] {
+  color: #FAF4F4 !important;
+}
+
+html.dark .text-\[\#292526\]\/90,
+html.dark .text-\[\#292526\]\/85,
+html.dark .text-\[\#292526\]\/80,
+html.dark .text-\[\#292526\]\/75 {
+  color: #E5D9DD !important;
+}
+
+html.dark .text-\[\#292526\]\/70,
+html.dark .text-\[\#292526\]\/65,
+html.dark .text-\[\#292526\]\/60,
+html.dark .text-\[\#292526\]\/55,
+html.dark .text-\[\#292526\]\/50 {
+  color: #C4B3B9 !important;
+}
+
+html.dark .text-\[\#B64F76\] {
+  color: #E87CA3 !important;
+}
+
+/* Keep white cards & white pills crisp with dark/black text in dark mode */
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95)[class*="text-[#292526]"],
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) .text-\[\#292526\] {
+  color: #292526 !important;
+}
+
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) :is(.text-\[\#292526\]\/90, .text-\[\#292526\]\/85, .text-\[\#292526\]\/80, .text-\[\#292526\]\/75) {
+  color: rgba(41, 37, 38, 0.85) !important;
+}
+
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) :is(.text-\[\#292526\]\/70, .text-\[\#292526\]\/65, .text-\[\#292526\]\/60, .text-\[\#292526\]\/55, .text-\[\#292526\]\/50) {
+  color: rgba(41, 37, 38, 0.68) !important;
+}
+
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) .text-\[\#B64F76\] {
+  color: #B64F76 !important;
+}
+
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) [class*="bg-[#F8E9E9]"] {
+  background-color: #F8E9E9 !important;
+  border-color: #EADBDD !important;
+}
+
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) [class*="bg-[#FFF9F5]"],
+html.dark .editorial-card input,
+html.dark .editorial-card textarea,
+html.dark .editorial-card [role="combobox"] {
+  background-color: #FFF9F5 !important;
+  border-color: #EADBDD !important;
+  color: #292526 !important;
+}
+
+html.dark :is(.editorial-card, .bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) [class*="border-[#EADBDD]"] {
+  border-color: #EADBDD !important;
+}
+
+html.dark .editorial-card [class*="from-[#F8E9E9]"] {
+  background-image: linear-gradient(135deg, rgba(248, 233, 233, 0.55) 0%, transparent 65%) !important;
+}
+
+/* Keep light-background buttons & link pills crisp with dark text in dark mode */
+html.dark a.bg-\[\#F8E9E9\],
+html.dark button.bg-\[\#F8E9E9\] {
+  background-color: #F8E9E9 !important;
+  color: #292526 !important;
+}
+
+html.dark a.bg-\[\#FFF9F5\],
+html.dark button.bg-\[\#FFF9F5\],
+html.dark a.bg-white,
+html.dark button.bg-white {
+  background-color: #FFFFFF !important;
+  color: #292526 !important;
+  border-color: #EADBDD !important;
+}
+
+html.dark a.bg-\[\#F8E9E9\] .text-\[\#292526\],
+html.dark button.bg-\[\#F8E9E9\] .text-\[\#292526\],
+html.dark a.bg-\[\#FFF9F5\] .text-\[\#292526\],
+html.dark button.bg-\[\#FFF9F5\] .text-\[\#292526\],
+html.dark a.bg-white .text-\[\#292526\],
+html.dark button.bg-white .text-\[\#292526\] {
+  color: #292526 !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark [role="combobox"] {
+  background-color: #171214 !important;
+  border-color: #3B2D32 !important;
+  color: #FAF4F4 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #9D8B91 !important;
+}
+
+html.dark [role="listbox"] {
+  background-color: #1E181A !important;
+  border-color: #3B2D32 !important;
+  color: #FAF4F4 !important;
+}
+
+html.dark [role="option"][data-highlighted] {
+  background-color: #2F1F26 !important;
+  color: #F4A2BF !important;
+}
