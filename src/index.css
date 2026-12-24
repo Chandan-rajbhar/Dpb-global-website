@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #F8E9E9;
+  --color-cream: #FFF9F5;
+  --color-rose: #B64F76;
+  --color-rose-dark: #983B5E;
+  --color-burgundy: #4A1829;
+  --color-charcoal: #292526;
+  --color-soft-border: #EADBDD;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #292526;
+    background-color: #FFF9F5;
+  }
+
+  h1, h2, h3, .font-serif-heading {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom Editorial Utilities */
+.btn-rose-gradient {
+  background: linear-gradient(135deg, #B64F76 0%, #983B5E 100%);
+  color: #FFFFFF;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-rose-gradient:hover {
+  box-shadow: 0 10px 24px -6px rgba(182, 79, 118, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-rose-gradient:active {
+  transform: translateY(0);
+}
+
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EADBDD;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 30px -12px rgba(41, 37, 38, 0.06);
+}
+
+.editorial-surface {
+  background-color: #F8E9E9;
+  border: 1px solid #EADBDD;
+  border-radius: 2rem;
+}
