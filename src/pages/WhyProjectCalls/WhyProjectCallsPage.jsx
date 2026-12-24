@@ -7,8 +7,8 @@ import {
   Globe2,
   Layers,
   SearchCheck,
-  Sparkles,
 } from 'lucide-react';
+import whyHeroBgImg from '../../assets/why-hero-bg.jpg';
 import { FadeInUp, StaggerContainer, StaggerItem } from '../../components/animations/MotionPrimitives';
 import NewsletterSection from '../../components/forms/NewsletterSection';
 
@@ -53,20 +53,45 @@ const BENEFITS = [
 
 export default function WhyProjectCallsPage() {
   return (
-    <div className="space-y-16 py-12">
-      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeInUp className="rounded-[2.25rem] bg-[#F8E9E9]/70 border border-[#EADBDD] p-8 sm:p-14 text-center space-y-4">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#EADBDD] text-xs font-semibold uppercase tracking-widest text-[#B64F76]">
-            <Sparkles className="w-3.5 h-3.5" />
-            The Project Calls Advantage
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#292526] max-w-3xl mx-auto leading-tight">
-            Why 1,500+ Caribbean Professionals Rely on Project Calls
+    <div className="space-y-16 pb-12">
+      {/* Hero Section */}
+      <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex items-center justify-center overflow-hidden">
+        <img
+          src={whyHeroBgImg}
+          alt="Modern Caribbean glass-and-timber office pavilion at golden hour"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#292526]/65 via-[#292526]/55 to-[#292526]/75"
+          aria-hidden="true"
+        />
+        <FadeInUp className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white space-y-4">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+            Why Project Calls?
           </h1>
-          <p className="text-base text-[#292526]/75 max-w-2xl mx-auto">
-            Designed as a growth engine for independent consultants, service providers, and
-            contracting firms across the region.
+          <p className="text-lg sm:text-xl font-semibold text-white/95">
+            The Project Calls Advantage.
           </p>
+          <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl mx-auto">
+            Why 1,500+ Caribbean professionals rely on Project Calls—designed as a growth engine
+            for independent consultants, service providers, and contracting firms across the
+            region.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
+            <Link
+              to="/projects"
+              className="btn-rose-gradient inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold shadow-lg"
+            >
+              Explore Projects
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/pricing"
+              className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+            >
+              View Membership Plans
+            </Link>
+          </div>
         </FadeInUp>
       </section>
 

@@ -1,8 +1,17 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, Globe2, HeartHandshake, Sparkles, Target, Users } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Compass, Globe2, HeartHandshake, Target, Users } from 'lucide-react';
 import editorialConsultingImg from '../../assets/editorial-consulting.jpg';
 import heroWorkspaceImg from '../../assets/hero-workspace.jpg';
-import { FadeInUp, StaggerContainer, StaggerItem } from '../../components/animations/MotionPrimitives';
+import {
+  AnimatedWords,
+  FadeInUp,
+  MotionCard,
+  ParallaxFrame,
+  StaggerContainer,
+  StaggerItem,
+  easeEditorial,
+} from '../../components/animations/MotionPrimitives';
 import NewsletterSection from '../../components/forms/NewsletterSection';
 
 const WHO_WE_SERVE = [
@@ -28,49 +37,76 @@ const WHO_WE_SERVE = [
 
 export default function AboutPage() {
   return (
-    <div className="space-y-16 py-12">
-      {/* Intro */}
-      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeInUp className="rounded-[2.25rem] bg-[#F8E9E9]/70 border border-[#EADBDD] p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#EADBDD] text-xs font-semibold uppercase tracking-widest text-[#B64F76]">
-              <Sparkles className="w-3.5 h-3.5" />
-              About Project Calls
-            </span>
-            <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#292526] leading-tight">
-              Elevating Caribbean Talent Through Centralized Opportunity Access
-            </h1>
-            <p className="text-base text-[#292526]/75 leading-relaxed">
-              Project Calls provides a comprehensive listing of short-term project opportunities in
-              the Caribbean. Currently, email notifications with the latest Caribbean tenders and
-              project opportunities are dispatched every Monday and Thursday.
-            </p>
-            <Link
-              to="/projects"
-              className="btn-rose-gradient inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold"
-            >
-              Browse Live Projects
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="lg:col-span-6">
-            <div className="rounded-[2rem] overflow-hidden border border-[#EADBDD] shadow-lg">
-              <img
-                src={editorialConsultingImg}
-                alt="Caribbean professionals collaborating on project proposals"
-                className="w-full h-[360px] object-cover"
-              />
-            </div>
-          </div>
-        </FadeInUp>
+    <div className="space-y-16 pb-12">
+      {/* Hero Section */}
+      <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex items-center justify-center overflow-hidden">
+        <motion.img
+          src={editorialConsultingImg}
+          alt="Caribbean professionals collaborating on project proposals"
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.2, ease: easeEditorial }}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#292526]/65 via-[#292526]/55 to-[#292526]/75"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white space-y-4">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+            <AnimatedWords words={['About', 'Project', 'Calls']} />
+          </h1>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: easeEditorial }}
+            className="text-lg sm:text-xl font-semibold text-white/95"
+          >
+            Elevating Caribbean Talent.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.3, ease: easeEditorial }}
+            className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl mx-auto"
+          >
+            Project Calls provides a comprehensive listing of short-term project opportunities in
+            the Caribbean. Currently, email notifications with the latest Caribbean tenders and
+            project opportunities are dispatched every Monday and Thursday.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.4, ease: easeEditorial }}
+            className="flex flex-wrap items-center justify-center gap-4 pt-3"
+          >
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                to="/projects"
+                className="btn-rose-gradient inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold shadow-lg"
+              >
+                Browse Live Projects
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                to="/why-project-calls"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                Why Choose Us
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* Mission & Vision */}
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <FadeInUp>
-            <div className="editorial-card p-8 sm:p-10 space-y-4 h-full">
-              <div className="w-12 h-12 rounded-2xl bg-[#F8E9E9] text-[#B64F76] flex items-center justify-center">
+          <MotionCard className="h-full">
+            <div className="group editorial-card p-8 sm:p-10 space-y-4 h-full hover:border-[#B64F76]/45 transition-colors">
+              <div className="w-12 h-12 rounded-2xl bg-[#F8E9E9] text-[#B64F76] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                 <Target className="w-5 h-5" />
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#292526]">
@@ -82,11 +118,11 @@ export default function AboutPage() {
                 opportunities across the Caribbean.
               </p>
             </div>
-          </FadeInUp>
+          </MotionCard>
 
-          <FadeInUp delay={0.1}>
-            <div className="rounded-[1.5rem] bg-[#4A1829] text-white p-8 sm:p-10 space-y-4 h-full shadow-md">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#F8E9E9] flex items-center justify-center">
+          <MotionCard delay={0.1} className="h-full">
+            <div className="group rounded-[1.5rem] bg-[#4A1829] text-white p-8 sm:p-10 space-y-4 h-full shadow-md hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#F8E9E9] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                 <Compass className="w-5 h-5" />
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
@@ -98,7 +134,7 @@ export default function AboutPage() {
                 leverage to produce more winning bids and secure more projects.
               </p>
             </div>
-          </FadeInUp>
+          </MotionCard>
         </div>
       </section>
 
@@ -118,13 +154,17 @@ export default function AboutPage() {
             const Icon = item.icon;
             return (
               <StaggerItem key={item.title}>
-                <div className="editorial-card p-7 space-y-4 h-full">
-                  <div className="w-11 h-11 rounded-2xl bg-[#F8E9E9] text-[#B64F76] flex items-center justify-center">
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.3, ease: easeEditorial }}
+                  className="group editorial-card p-7 space-y-4 h-full hover:border-[#B64F76]/45 transition-colors"
+                >
+                  <div className="w-11 h-11 rounded-2xl bg-[#F8E9E9] text-[#B64F76] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-serif text-xl font-semibold text-[#292526]">{item.title}</h3>
                   <p className="text-sm text-[#292526]/75 leading-relaxed">{item.description}</p>
-                </div>
+                </motion.div>
               </StaggerItem>
             );
           })}
@@ -134,14 +174,16 @@ export default function AboutPage() {
       {/* Editorial Feature */}
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <FadeInUp className="editorial-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-5 h-full">
-            <img
-              src={heroWorkspaceImg}
-              alt="Modern Caribbean consulting desk"
-              className="w-full h-72 lg:h-full object-cover"
-            />
+          <div className="lg:col-span-5 h-full overflow-hidden">
+            <ParallaxFrame className="h-full">
+              <img
+                src={heroWorkspaceImg}
+                alt="Modern Caribbean consulting desk"
+                className="w-full h-72 lg:h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </ParallaxFrame>
           </div>
-          <div className="lg:col-span-7 p-8 sm:p-12 space-y-5">
+          <FadeInUp delay={0.12} className="lg:col-span-7 p-8 sm:p-12 space-y-5">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B64F76]">
               Regional Impact
             </span>
@@ -154,20 +196,24 @@ export default function AboutPage() {
               teams can respond faster and with greater confidence.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              <Link
-                to="/why-project-calls"
-                className="btn-rose-gradient px-6 py-3 rounded-full text-sm font-semibold"
-              >
-                Why Choose Us
-              </Link>
-              <Link
-                to="/pricing"
-                className="px-6 py-3 rounded-full text-sm font-semibold border border-[#EADBDD] bg-[#FFF9F5] text-[#292526] hover:border-[#B64F76]"
-              >
-                View Membership Plans
-              </Link>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  to="/why-project-calls"
+                  className="btn-rose-gradient inline-block px-6 py-3 rounded-full text-sm font-semibold"
+                >
+                  Why Choose Us
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  to="/pricing"
+                  className="inline-block px-6 py-3 rounded-full text-sm font-semibold border border-[#EADBDD] bg-[#FFF9F5] text-[#292526] hover:border-[#B64F76] transition-colors"
+                >
+                  View Membership Plans
+                </Link>
+              </motion.div>
             </div>
-          </div>
+          </FadeInUp>
         </FadeInUp>
       </section>
 
