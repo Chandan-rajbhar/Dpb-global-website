@@ -310,7 +310,7 @@ export default function DashboardLayout() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-5 w-full">
           <AnimatePresence mode="wait">
             <PageTransition key={location.pathname}>{outlet}</PageTransition>
           </AnimatePresence>

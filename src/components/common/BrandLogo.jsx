@@ -8,7 +8,7 @@ export default function BrandLogo({ light = false, size = 'md' }) {
     <Link
       to="/"
       className={`inline-flex items-center group focus:outline-none ${
-        light ? 'bg-white/95 px-3 py-1.5 rounded-xl shadow-xs' : ''
+        light ? 'brand-logo-pill bg-white/95 px-3 py-1.5 rounded-xl shadow-xs' : ''
       }`}
     >
       <img
